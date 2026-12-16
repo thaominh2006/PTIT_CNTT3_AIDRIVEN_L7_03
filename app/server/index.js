@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { db } from './db.js';
+
 const send = (response, status, body) => {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
   response.end(JSON.stringify(body));
@@ -42,6 +43,7 @@ const BOOKING_SELECT = `
   FROM bookings b
   JOIN rooms r ON r.id = b.room_id
 `;
+
 const PORT = Number(process.env.PORT) || 5191;
 const DIST_DIR = fileURLToPath(new URL('../dist/', import.meta.url));
 const MIME_TYPES = {
@@ -75,6 +77,7 @@ const serveStatic = async (response, pathname) => {
     return send(response, 404, { error: 'Không tìm thấy (đã chạy npm run build chưa?)' });
   }
 };
+
 createServer(async (request, response) => {
   const url = new URL(request.url, 'http://localhost');
   if (request.method === 'GET' && url.pathname === '/api/rooms') {
