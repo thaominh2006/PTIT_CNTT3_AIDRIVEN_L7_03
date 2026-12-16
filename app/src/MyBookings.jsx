@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
@@ -11,7 +11,7 @@ function formatDate(isoDate) {
   return `${weekday}, ${dd}/${mm}`;
 }
 
-export default function MyBookings({onBookRoom}) {
+export default function MyBookings({ onBookRoom }) {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -51,7 +51,7 @@ export default function MyBookings({onBookRoom}) {
     setCancellingId(id);
     setError('');
     try {
-      const response = await fetch(`/api/bookings/${id}/cancel`, {method: 'PATCH'});
+      const response = await fetch(`/api/bookings/${id}/cancel`, { method: 'PATCH' });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         throw new Error(result.error || 'Không thể hủy lịch');
@@ -93,8 +93,8 @@ export default function MyBookings({onBookRoom}) {
     try {
       const response = await fetch(`/api/bookings/${id}/reschedule`, {
         method: 'PATCH',
-        headers: {'content-type': 'application/json'},
-        body: JSON.stringify({startTime: editStartTime, endTime: editEndTime}),
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ startTime: editStartTime, endTime: editEndTime }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -142,6 +142,11 @@ export default function MyBookings({onBookRoom}) {
                     <p className="booking-time">
                       {formatDate(booking.date)} · {booking.startTime}–{booking.endTime}
                     </p>
+                    {booking.equipment && booking.equipment.length > 0 && (
+                      <p className="booking-equipment">Cần:
+                        {booking.equipment.join(', ')}
+                      </p>
+                    )}
                   </div>
                   <div className="booking-actions">
                     {isConfirming ? (
